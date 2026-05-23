@@ -5,8 +5,9 @@ import time
 from game import Game
 from ui import draw, init_colors
 
-TICK = 0.1   # seconds per game tick (10 ticks/sec)
-FRAME = 0.05 # seconds per render (20 fps)
+TICK   = 0.1                    # seconds per game tick (10 ticks/sec)
+FRAME  = 0.05                   # seconds per render (20 fps)
+SPEEDS = [1, 2, 4, 8, 16, 32]  # debug speed multipliers
 
 
 def run(stdscr):
@@ -23,7 +24,7 @@ def run(stdscr):
 
         # Game tick
         if now - last_tick >= TICK:
-            game.tick(now - last_tick)
+            game.tick((now - last_tick) * game.speed)
             last_tick = now
 
         # Input
@@ -55,6 +56,14 @@ def run(stdscr):
                 game.upg_mode = False
             else:
                 game.upg_mode = False           # any other key cancels
+
+        elif key == ord(']'):
+            idx = SPEEDS.index(game.speed)
+            game.speed = SPEEDS[min(idx + 1, len(SPEEDS) - 1)]
+
+        elif key == ord('['):
+            idx = SPEEDS.index(game.speed)
+            game.speed = SPEEDS[max(idx - 1, 0)]
 
         elif ord('1') <= key <= ord('8'):
             game.buy_generator(key - ord('1'))

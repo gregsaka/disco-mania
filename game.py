@@ -23,6 +23,9 @@ class Game:
         self.steps_per_sec = 0.0
         self.region = 0
 
+        self.game_elapsed = 0.0
+        self.speed = 1
+
         # UI state
         self.notifications = []   # list of (message, expiry_float)
         self.tap_popup = None     # (text, expiry_float) or None
@@ -71,6 +74,7 @@ class Game:
     # -------------------------------------------------------------- game loop
 
     def tick(self, dt):
+        self.game_elapsed += dt
         earned = self.steps_per_sec * dt
         self.steps += earned
         self.total_steps += earned
@@ -165,6 +169,12 @@ class Game:
         if t == 'region':
             return self.region >= cond['index']
         return False
+
+    def elapsed_str(self):
+        secs = int(self.game_elapsed)
+        h, rem = divmod(secs, 3600)
+        m, s = divmod(rem, 60)
+        return f"{h:02d}:{m:02d}:{s:02d}"
 
     def clean_notifications(self):
         now = time.time()

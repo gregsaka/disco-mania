@@ -61,16 +61,20 @@ def _draw_header(win, game):
          curses.color_pair(C_YELLOW) | curses.A_BOLD)
     _put(win, 0, max(0, w - len(region_str) - 1), region_str,
          curses.color_pair(C_CYAN))
+    _put(win, 0, 1, game.elapsed_str(), curses.color_pair(C_DIM))
 
 
 def _draw_stats(win, game):
     bonus_pct = round((game.ach_bonus - 1.0) * 100)
+    speed_color = C_RED if game.speed > 1 else C_DIM
+    speed_bold  = curses.A_BOLD if game.speed > 1 else 0
     parts = [
         (f"  Steps: {format_number(game.steps):<10}", C_CYAN,    0),
         (f"  Hype: {format_number(game.hype):<10}",  C_GREEN,   curses.A_BOLD),
         (f"  /sec: {format_number(game.steps_per_sec):<10}",     C_YELLOW, 0),
         (f"  Taps: {game.tap_count:<7}",              C_DIM,     0),
         (f"  Ach: {game.ach_count()}/{len(ACHIEVEMENTS)} (+{bonus_pct}%)", C_MAGENTA, 0),
+        (f"  Speed: {game.speed}x",                  speed_color, speed_bold),
     ]
     x = 0
     for text, color, extra in parts:
@@ -188,7 +192,7 @@ def _draw_footer(win, game, footer_row):
         _put(win, footer_row + 1, 0, hint,
              curses.color_pair(C_CYAN) | curses.A_BOLD)
     else:
-        hint = " [SPACE] Hike  [1-8] Buy  [U+#] Upgrade  [A] Achievements  [Q] Quit"
+        hint = " [SPACE] Hike  [1-8] Buy  [U+#] Upgrade  [A] Achievements  [[] []] Speed  [Q] Quit"
         _put(win, footer_row + 1, 0, hint[:w - 2], curses.color_pair(C_CYAN))
 
     game.clean_notifications()
