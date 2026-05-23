@@ -196,7 +196,18 @@ def _draw_footer(win, game, footer_row):
         _put(win, footer_row + 1, 0, hint[:w - 2], curses.color_pair(C_CYAN))
 
     game.clean_notifications()
-    if game.notifications:
+    if game.active_event:
+        ev, expiry = game.active_event
+        remaining = max(0, int(expiry - game.game_elapsed))
+        label = '[+]' if ev['good'] else '[-]'
+        color = C_GREEN if ev['good'] else C_RED
+        msg = f"  {label} {ev['name']}  ({remaining}s remaining)"
+        nx = max(0, (w - len(msg)) // 2)
+        if footer_row + 2 < h:
+            _put(win, footer_row + 2, 0, ' ' * (w - 1))
+            _put(win, footer_row + 2, nx, msg,
+                 curses.color_pair(color) | curses.A_BOLD)
+    elif game.notifications:
         msg = game.notifications[-1][0]
         nx  = max(0, (w - len(msg)) // 2)
         if footer_row + 2 < h:

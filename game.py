@@ -1,5 +1,6 @@
 import time
-from data import GENERATORS, UPGRADES, ACHIEVEMENTS, REGIONS
+import random
+from data import GENERATORS, UPGRADES, ACHIEVEMENTS, REGIONS, EVENTS
 
 
 class Game:
@@ -25,6 +26,8 @@ class Game:
 
         self.game_elapsed = 0.0
         self.speed = 1
+        self.active_event   = None  # (event_dict, expiry_game_elapsed) or None
+        self.event_cooldown = 60.0  # game-seconds until first event
 
         # UI state
         self.notifications = []   # list of (message, expiry_float)
@@ -75,6 +78,17 @@ class Game:
 
     def tick(self, dt):
         self.game_elapsed += dt
+
+        if self.active_event:
+            ev, expiry = self.active_event
+            if self.game_elapsed >= expiry:
+                self._end_event(ev)
+                self.active_event = None
+
+        self.event_cooldown -= dt
+        if self.event_cooldown <= 0 and not self.active_event:
+            self._fire_event()
+
         earned = self.steps_per_sec * dt
         self.steps += earned
         self.total_steps += earned
@@ -169,6 +183,36 @@ class Game:
         if t == 'region':
             return self.region >= cond['index']
         return False
+
+    def _fire_event(self):
+        ev = random.choice(EVENTS)
+        self._apply_event(ev)
+        if 'duration' in ev:
+            self.active_event = (ev, self.game_elapsed + ev['duration'])
+        self.notifications.append((ev['msg'], time.time() + 5.0))
+        self.event_cooldown = random.uniform(45, 90)
+
+    def _apply_event(self, ev):
+        t = ev['type']
+        if t == 'temp_global':
+            self.global_mult *= ev['mult']
+            self._recompute()
+        elif t == 'temp_tap':
+            self.tap_power *= ev['mult']
+        elif t == 'instant_prod':
+            delta = self.steps_per_sec * ev['secs']
+            self.hype  = max(0, self.hype  + delta)
+            self.steps = max(0, self.steps + delta)
+            if delta > 0:
+                self.total_steps += delta
+
+    def _end_event(self, ev):
+        t = ev['type']
+        if t == 'temp_global':
+            self.global_mult /= ev['mult']
+            self._recompute()
+        elif t == 'temp_tap':
+            self.tap_power /= ev['mult']
 
     def elapsed_str(self):
         secs = int(self.game_elapsed)

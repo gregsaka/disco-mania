@@ -1,3 +1,18 @@
+EVENTS = [
+    # Positive
+    {'name': 'Perfect Weather',      'msg': '  Perfect weather! Everyone hikes faster!  ',      'type': 'temp_global',  'mult': 1.5,  'duration': 30, 'good': True},
+    {'name': 'Energy Surge',         'msg': '  Energy surge! Tap power doubled for 30s!  ',     'type': 'temp_tap',     'mult': 2.0,  'duration': 30, 'good': True},
+    {'name': 'Wildlife Fans Arrive', 'msg': '  Wildlife fans join the hike! +25% for 45s!  ',   'type': 'temp_global',  'mult': 1.25, 'duration': 45, 'good': True},
+    {'name': 'Trail Shortcut Found', 'msg': '  Shortcut found! Bonus steps!  ',                 'type': 'instant_prod', 'secs': 20,                   'good': True},
+    {'name': 'Viral Hiking Post',    'msg': '  Trail went viral! Bonus hype!  ',                'type': 'instant_prod', 'secs': 15,                   'good': True},
+    # Negative
+    {'name': 'Thunderstorm',         'msg': '  Thunderstorm! Steps cut in half for 30s!  ',     'type': 'temp_global',  'mult': 0.5,  'duration': 30, 'good': False},
+    {'name': 'Muddy Trail',          'msg': '  Muddy trail! Slow going for 30s!  ',             'type': 'temp_global',  'mult': 0.75, 'duration': 30, 'good': False},
+    {'name': 'Sore Feet',            'msg': '  Sore feet! Tap power halved for 30s!  ',         'type': 'temp_tap',     'mult': 0.5,  'duration': 30, 'good': False},
+    {'name': 'Trail Closed',         'msg': '  Trail closed ahead! Lost some progress!  ',      'type': 'instant_prod', 'secs': -10,                  'good': False},
+    {'name': 'Bear Sighting',        'msg': '  Bear sighting! Team scattered for 20s!  ',       'type': 'temp_global',  'mult': 0.6,  'duration': 20, 'good': False},
+]
+
 GENERATORS = [
     {'name': 'Hiking Buddy',    'base_cost':         15, 'base_prod':     0.1},
     {'name': 'Trail Scout',     'base_cost':        100, 'base_prod':     0.5},
