@@ -18,7 +18,7 @@ class Game:
         self.ach_unlocked = [False] * len(ACHIEVEMENTS)
         self.ach_bonus = 1.0  # starts at 1.0, +0.01 per achievement
 
-        self.hype = 0.0          # spendable currency (spent on companions & gear)
+        self.hype = 0.0          # spendable currency (spent on dancers & gear)
 
         self.global_mult = 1.0
         self.steps_per_sec = 0.0
@@ -43,7 +43,7 @@ class Game:
         self.total_steps += earned
         self.hype += earned
         self.tap_count += 1
-        self.tap_popup = (f"+{self._fmt(earned)} steps & hype", time.time() + 1.0)
+        self.tap_popup = (f"+{self._fmt(earned)} moves & groove", time.time() + 1.0)
         self._post_update()
         return earned
 
@@ -155,7 +155,7 @@ class Game:
             if self.total_steps >= REGIONS[i]['unlock_steps'] and i > self.region:
                 self.region = i
                 self.notifications.append((
-                    f"  New region unlocked: {REGIONS[i]['name']}!  ",
+                    f"  New venue unlocked: {REGIONS[i]['name']}!  ",
                     time.time() + 5.0
                 ))
                 break
@@ -166,7 +166,7 @@ class Game:
                 self.ach_unlocked[i] = True
                 self.ach_bonus += 0.01
                 self.notifications.append((
-                    f"  Achievement: {ach['name']}! (+1% steps)  ",
+                    f"  Achievement: {ach['name']}! (+1% moves)  ",
                     time.time() + 4.0
                 ))
                 self._recompute()

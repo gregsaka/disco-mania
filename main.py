@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hiker Idle Adventure — run with: python main.py"""
+"""Disco Mania — run with: python main.py"""
 import curses
 import time
 from game import Game
@@ -77,7 +77,7 @@ def main():
         curses.wrapper(run)
     except KeyboardInterrupt:
         pass
-    print("\nThanks for hiking! See you on the trail. o/")
+    print("\nThanks for dancing! See you on the floor. \\o/")
 
 
 if __name__ == '__main__':
