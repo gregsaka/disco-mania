@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hiker Idle Adventure — Art Direction References</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --pixel:   #5a8a52;
+    --pixel-l: #eaf4e3;
+    --wpa:     #d27a32;
+    --wpa-l:   #fbeedb;
+    --journal: #8b6f47;
+    --journal-l:#f4ecdd;
+    --poly:    #7da5d9;
+    --poly-l:  #e2eef9;
+    --ink:     #2a2a2a;
+    --soft:    #6c6c6c;
+    --bg:      #fafaf7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    margin: 0;
+    padding: 32px 18px 80px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 36px; }
+  header h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    color: var(--soft);
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .card {
+    background: white;
+    border-left: 6px solid var(--accent);
+    border-radius: 4px;
+    padding: 22px 26px 18px;
+    margin: 22px 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04),
+                0 4px 16px rgba(0,0,0,0.04);
+  }
+  .card.pixel   { --accent: var(--pixel);   }
+  .card.wpa     { --accent: var(--wpa);     }
+  .card.journal { --accent: var(--journal); }
+  .card.poly    { --accent: var(--poly);    }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .card-head .num {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .mood {
+    color: var(--soft);
+    font-style: italic;
+    margin: 2px 0 14px;
+    font-size: 14.5px;
+  }
+  .pill {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .card.pixel   .pill { --accent-light: var(--pixel-l);   }
+  .card.wpa     .pill { --accent-light: var(--wpa-l);     }
+  .card.journal .pill { --accent-light: var(--journal-l); }
+  .card.poly    .pill { --accent-light: var(--poly-l);    }
+
+  h3.group {
+    margin: 18px 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--soft);
+    font-weight: 700;
+  }
+  ul.links {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 6px;
+  }
+  ul.links li {
+    padding: 4px 0;
+    border-bottom: 1px dotted #eee;
+  }
+  ul.links li:last-child { border-bottom: none; }
+  ul.links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  ul.links a:hover { text-decoration: underline; }
+  ul.links .host {
+    color: var(--soft);
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  footer {
+    text-align: center;
+    color: var(--soft);
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>HIKER IDLE ADVENTURE</h1>
+  <p>Art Direction References &mdash; four candidate styles, browse and pick a direction.</p>
+</header>
+
+<!-- ====================== STYLE 1: COZY PIXEL ====================== -->
+<section class="card pixel">
+  <div class="card-head">
+    <span class="num">STYLE 01</span>
+    <h2>Cozy Pixel Art</h2>
+    <span class="pill">Safe winner</span>
+  </div>
+  <p class="mood">&ldquo;I want to live in this game.&rdquo; &mdash; warm 16/32-bit sprites, lush parallax, animated companions.</p>
+
+  <h3 class="group">Reference games &amp; articles</h3>
+  <ul class="links">
+    <li><a href="https://www.indiegamewebsite.com/2019/08/08/everyone-is-talking-about-a-short-hike-heres-why/" target="_blank" rel="noopener">A Short Hike &mdash; Indie Game Website feature</a><span class="host">indiegamewebsite.com</span></li>
+    <li><a href="https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/" target="_blank" rel="noopener">A Short Hike &mdash; PlayStation Blog dev story</a><span class="host">blog.playstation.com</span></li>
+    <li><a href="https://screenrant.com/cozy-pixel-games-like-stardew-valley-list/" target="_blank" rel="noopener">12 Cozy Pixel Games like Stardew Valley</a><span class="host">screenrant.com</span></li>
+  </ul>
+
+  <h3 class="group">Image galleries</h3>
+  <ul class="links">
+    <li><a href="https://www.pinterest.com/ideas/a-short-hike-game-art/946460233490/" target="_blank" rel="noopener">A Short Hike game art &mdash; Pinterest board</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/ideas/a-short-hike/945670784730/" target="_blank" rel="noopener">A Short Hike &mdash; broader Pinterest idea board</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/sage_makes_art/stardew-valley-room/" target="_blank" rel="noopener">Stardew Valley pixel rooms &mdash; Pinterest</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.artstation.com/artwork/3oKzGv" target="_blank" rel="noopener">A Short Hike artwork by Laura Trouche</a><span class="host">artstation.com</span></li>
+    <li><a href="https://www.artstation.com/artwork/dOZ051" target="_blank" rel="noopener">A Short Hike fan art</a><span class="host">artstation.com</span></li>
+  </ul>
+</section>
+
+<!-- ====================== STYLE 2: WPA POSTER ====================== -->
+<section class="card wpa">
+  <div class="card-head">
+    <span class="num">STYLE 02</span>
+    <h2>National Park Poster (WPA)</h2>
+    <span class="pill">Distinctive pick</span>
+  </div>
+  <p class="mood">&ldquo;Visit Forest Trail. The Hype is real.&rdquo; &mdash; flat colour blocks, geometric silhouettes, bold travel-poster type.</p>
+
+  <h3 class="group">Anderson Design Group (modern WPA-inspired)</h3>
+  <ul class="links">
+    <li><a href="https://www.andersondesigngroupstore.com/a/collections/61-american-national-parks" target="_blank" rel="noopener">61 American National Parks &mdash; full series</a><span class="host">andersondesigngroupstore.com</span></li>
+    <li><a href="https://www.andersondesigngroupstore.com/" target="_blank" rel="noopener">Anderson Design Group &mdash; store homepage</a><span class="host">andersondesigngroupstore.com</span></li>
+    <li><a href="https://www.andersondesigngroupstore.com/blogs/news/anderson-design-group-kenneth-crane-and-bringing-a-new-look-to-national-park-poster-art" target="_blank" rel="noopener">How ADG approaches WPA poster art</a><span class="host">andersondesigngroupstore.com</span></li>
+  </ul>
+
+  <h3 class="group">Original 1930s archive &amp; history</h3>
+  <ul class="links">
+    <li><a href="https://www.loc.gov/pictures/collection/wpapos/" target="_blank" rel="noopener">Library of Congress &mdash; WPA Posters collection (907 posters)</a><span class="host">loc.gov</span></li>
+    <li><a href="https://www.loc.gov/collections/works-progress-administration-posters/articles-and-essays/collection-highlights/travel-and-tourism/" target="_blank" rel="noopener">LoC &mdash; Travel &amp; Tourism highlights</a><span class="host">loc.gov</span></li>
+    <li><a href="https://time.com/4282408/national-parks-posters-wpa/" target="_blank" rel="noopener">TIME &mdash; Gorgeous National Park Posters from the 1930s</a><span class="host">time.com</span></li>
+    <li><a href="https://www.saturdayeveningpost.com/2016/02/parks-posters/" target="_blank" rel="noopener">Saturday Evening Post &mdash; WPA Parks Posters</a><span class="host">saturdayeveningpost.com</span></li>
+    <li><a href="https://www.swanngalleries.com/news/vintage-posters/2020/04/wpa-poster-art-graphic-design-national-park-vintage-posters/" target="_blank" rel="noopener">Swann Galleries &mdash; collector's WPA picks</a><span class="host">swanngalleries.com</span></li>
+  </ul>
+
+  <h3 class="group">Image galleries</h3>
+  <ul class="links">
+    <li><a href="https://www.pinterest.com/philbster/wpa-style-posters/" target="_blank" rel="noopener">WPA-style posters board &mdash; Pinterest</a><span class="host">pinterest.com</span></li>
+  </ul>
+</section>
+
+<!-- ====================== STYLE 3: JOURNAL ====================== -->
+<section class="card journal">
+  <div class="card-head">
+    <span class="num">STYLE 03</span>
+    <h2>Hand-Drawn Journal / Sketchbook</h2>
+    <span class="pill">Most personal</span>
+  </div>
+  <p class="mood">&ldquo;This is the hiker's trail log.&rdquo; &mdash; pencil &amp; ink linework, watercolor washes, paper texture, diegetic UI.</p>
+
+  <h3 class="group">Reference: Don't Starve (the gold standard)</h3>
+  <ul class="links">
+    <li><a href="https://madebyluis.com/portfolio_page/kleistyle/" target="_blank" rel="noopener">Madebyluis &mdash; Klei-style fan concept art</a><span class="host">madebyluis.com</span></li>
+    <li><a href="https://www.behance.net/gallery/52289817/Dont-Starve-Shipwrecked-Concept-arts-and-Animation" target="_blank" rel="noopener">Don't Starve Shipwrecked &mdash; concept art (Floriane Grivillers)</a><span class="host">behance.net</span></li>
+    <li><a href="https://www.ryancosans.blog/posts/theArtOfDontStarve" target="_blank" rel="noopener">Ryan Cosans &mdash; The Art of Don't Starve</a><span class="host">ryancosans.blog</span></li>
+    <li><a href="https://forums.kleientertainment.com/forums/topic/45291-concept-art/" target="_blank" rel="noopener">Klei Entertainment &mdash; official concept art thread</a><span class="host">forums.kleientertainment.com</span></li>
+  </ul>
+
+  <h3 class="group">Real hiker sketchbooks &amp; illustrations</h3>
+  <ul class="links">
+    <li><a href="https://www.pinterest.com/hikingwithharold/hiking-drawings/" target="_blank" rel="noopener">Hiking drawings &mdash; Pinterest board (Harold)</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/lawrenceahappyhiker/hiking-drawings/" target="_blank" rel="noopener">Hiking drawings &mdash; Pinterest board (Lawrence)</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/ideas/trail-drawing/924764752375/" target="_blank" rel="noopener">Trail drawing ideas &mdash; Pinterest</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/ideas/hand-drawn-journal/925313521811/" target="_blank" rel="noopener">Hand-drawn journals &mdash; Pinterest</a><span class="host">pinterest.com</span></li>
+  </ul>
+</section>
+
+<!-- ====================== STYLE 4: LOW POLY ====================== -->
+<section class="card poly">
+  <div class="card-head">
+    <span class="num">STYLE 04</span>
+    <h2>Low-Poly 3D</h2>
+    <span class="pill">Modern indie</span>
+  </div>
+  <p class="mood">&ldquo;Pastel mountains forever.&rdquo; &mdash; flat-shaded polygons, soft palettes, gentle camera sway.</p>
+
+  <h3 class="group">Monument Valley reference</h3>
+  <ul class="links">
+    <li><a href="https://www.artstation.com/artwork/nYYokK" target="_blank" rel="noopener">ArtStation &mdash; Monument Valley fan art</a><span class="host">artstation.com</span></li>
+    <li><a href="https://www.artstation.com/artwork/PKA9B" target="_blank" rel="noopener">ArtStation &mdash; Low-poly Monument Valley (Prem Rastogi)</a><span class="host">artstation.com</span></li>
+    <li><a href="https://www.artstation.com/artwork/BmaGwm" target="_blank" rel="noopener">ArtStation &mdash; Monument Valley voxel fan art</a><span class="host">artstation.com</span></li>
+    <li><a href="https://www.artstation.com/artwork/gJJX1P" target="_blank" rel="noopener">ArtStation &mdash; 3D Monument Valley Pack</a><span class="host">artstation.com</span></li>
+    <li><a href="https://gdcvault.com/play/1022299/The-Art-of-Monument" target="_blank" rel="noopener">GDC Vault &mdash; The Art of Monument Valley (talk)</a><span class="host">gdcvault.com</span></li>
+  </ul>
+
+  <h3 class="group">Mountains, landscapes &amp; broad inspiration</h3>
+  <ul class="links">
+    <li><a href="https://www.pinterest.com/markr_email/low-poly-landscapes/" target="_blank" rel="noopener">Low-poly landscapes &mdash; Pinterest</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://www.pinterest.com/artgendr/insp-low-poly/" target="_blank" rel="noopener">Low-poly inspiration board (140+ pins)</a><span class="host">pinterest.com</span></li>
+    <li><a href="https://photography.tutsplus.com/articles/best-low-poly-3d-art-in-video-games--cms-109073" target="_blank" rel="noopener">Best Low-Poly 3D Art in Video Games (Tutsplus)</a><span class="host">photography.tutsplus.com</span></li>
+    <li><a href="https://davidlecina.com/blog/low-poly-mountain-scene/" target="_blank" rel="noopener">David Lecina &mdash; Low-poly mountain scene walkthrough</a><span class="host">davidlecina.com</span></li>
+  </ul>
+
+  <h3 class="group">Free assets to prototype with</h3>
+  <ul class="links">
+    <li><a href="https://itch.io/game-assets/tag-low-poly/tag-mountains" target="_blank" rel="noopener">itch.io &mdash; Low-poly + Mountains asset tag</a><span class="host">itch.io</span></li>
+  </ul>
+</section>
+
+<footer>
+  Curated for Hiker Idle Adventure &middot; open each link in a new tab and scroll through the imagery.
+</footer>
+
+</div>
+</body>
+</html>
